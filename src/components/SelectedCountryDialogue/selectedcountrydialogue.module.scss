@@ -1,0 +1,30 @@
+.selectedCountry {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    line-height: 1.4;
+    transform: translate(-50%, -50%);
+    background-color: #424549;
+    width: 400px;
+    height: 400px;
+    display: flex;
+    // flex-wrap: wrap;
+    text-align: center;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+    ul {
+        margin: 0;
+        padding: 0;
+    }
+
+    li {
+        margin: 0;
+        padding: 0;
+    }
+
+    button {
+        width: 30%;
+    }
+}
