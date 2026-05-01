@@ -2,12 +2,14 @@ import './App.css';
 import { useState, useEffect, useMemo } from 'react';
 import { CountryCard } from './components/CountryCard/CountryCard';
 import { SelectedCountryDialogue } from './components/SelectedCountryDialogue/SelectedCountryDialogue';
+import WorldMap from './components/Continents/Continents';
 
 function App() {
   const [countries, setCountries] = useState([]);
   const [selectedCountry, setSelectedCountry] = useState(null);
   const [filterQuery, setFilterQuery] = useState('');
-  
+  const [selectedContinent, setSelectedContinent] = useState("");
+
   useEffect(() => {
     const query = `query ExampleQuery {
   countries {
@@ -38,12 +40,13 @@ function App() {
 
   const filteredCountries = useMemo(
     () => countries.filter((country) => country.name.toLowerCase().includes(filterQuery.toLowerCase())),
-    [countries, filterQuery]
+    [countries, filterQuery],
   );
 
   return (
     <>
       <h1>Countries App</h1>
+      <WorldMap setSelectedContinent={setSelectedContinent} />
       <label htmlFor="countryinput">Søg efter et land her!</label>
       <input name="countryinput" type="text" onChange={handleChange} />
       <ul>
@@ -60,10 +63,9 @@ function App() {
             <p>Lavet af Troels, 2026</p>
           </li>
           <li>
-            <a href='https://studio.apollographql.com/public/countries/variant/current/home'>Countries API</a>
+            <a href="https://studio.apollographql.com/public/countries/variant/current/home">Countries API</a>
           </li>
         </ul>
-
       </footer>
     </>
   );

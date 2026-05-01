@@ -98,3 +98,7 @@ h2 {
 p {
   margin: 0;
 }
+
+input {
+  width: 5rem;
+}
